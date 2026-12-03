@@ -5,6 +5,7 @@ Remplace chaque appel a_completer(...) par ton code, dans l'ordre des numéros.
 Un trou peut demander plusieurs lignes. Les indices donnent des pistes, sans
 fournir les expressions complètes. Le programme s'arrête au premier trou restant.
 Dépendances : numpy, pandas, matplotlib, scikit-learn.
+Lancement habituel : python tp2/kmeans.py
 
 AVANT DE CODER : POURQUOI FAIRE TOUT CELA ?
 1. Chaque internaute est un point décrit par cinq intensités. K-means cherche
@@ -189,9 +190,9 @@ def evaluer_sentiments(y, clusters):
     return contingence, correspondance, rapport
 
 
-def mener_experience(X, y, nom):
+def mener_experience(X, y, nom, explorateur=explorer_k):
     """Enchaînement fourni ; exporte les tableaux une fois les trous remplis."""
-    tableau, affectations = explorer_k(X)
+    tableau, affectations = explorateur(X)
     # Garder les mesures et le cluster de chaque ligne pour les visualisations.
     observations = X.copy()
     observations["sentiment"] = y.to_numpy()
@@ -248,6 +249,7 @@ def main():
 #   le même échantillon. Ne présente pas ces scores comme ceux d'un test inédit.
 # - Ne suppose pas que l'amélioration fonctionne : une conclusion négative,
 #   si elle est justifiée par les résultats, reste une conclusion valable.
+
 
 
 if __name__ == "__main__":
